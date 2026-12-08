@@ -2,24 +2,32 @@ import { FlatList, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { CATEGORIES } from "../data/dummy-data";
 import CategoryGridTile from "../components/CategoryGridTile";
-import Header from "../components/Header";
-
-function renderCategoriesItem({ item }) {
-  return <CategoryGridTile title={item.title} color={item.color} />;
-}
+import { useNavigation } from "@react-navigation/native";
 
 export default function CategoriesScreen() {
+  const navigation = useNavigation();
+
+  function renderCategoriesItem({ item }) {
+    function onPressCategoryHandler() {
+      navigation.navigate("MealOverview", {
+        categoryId: item.id,
+        categoryTitle: item.title,
+      });
+    }
+
+    return <CategoryGridTile title={item.title} color={item.color} onPressCategoryHandler={onPressCategoryHandler} />;
+  }
   return (
-    <SafeAreaView style={styles.parentView}>
-      <Header />
-      <FlatList
-        data={CATEGORIES}
-        keyExtractor={(item) => item.id}
-        renderItem={renderCategoriesItem}
-        numColumns={2}
-        contentContainerStyle={styles.gridContainer}
-      />
-    </SafeAreaView>
+    // <SafeAreaView style={styles.parentView}>
+
+    <FlatList
+      data={CATEGORIES}
+      keyExtractor={(item) => item.id}
+      renderItem={renderCategoriesItem}
+      numColumns={2}
+      contentContainerStyle={styles.gridContainer}
+    />
+    // </SafeAreaView>
   );
 }
 

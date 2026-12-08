@@ -4,8 +4,8 @@ import { Ionicons } from "@expo/vector-icons";
 import HomeScreen from "../screens/HomeScreen";
 import RecipesScreen from "../screens/RecipesScreen";
 import ProfileScreen from "../screens/ProfileScreen";
-import CategoriesScreen from "../screens/CategoriesScreen";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import CategoriesStackNavigator from "../navigation/CategoryStackNavigator";
 
 const Tab = createBottomTabNavigator();
 
@@ -16,7 +16,6 @@ export default function BottomTabNavigator({
 }) {
   const insets = useSafeAreaInsets();
   return (
-    
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
@@ -64,7 +63,7 @@ export default function BottomTabNavigator({
         )}
       </Tab.Screen>
 
-      <Tab.Screen name="Categories" component={CategoriesScreen} />
+      <Tab.Screen name="Categories" component={CategoriesStackNavigator} />
 
       <Tab.Screen name="Recipes" component={RecipesScreen} />
 

@@ -1,10 +1,11 @@
 import { Pressable, View, Text, StyleSheet, Platform } from "react-native";
 
-function CategoryGridTile({ title, color }) {
+function CategoryGridTile({ title, color, onPressCategoryHandler }) {
   return (
     <View style={styles.categoryContainer}>
       <Pressable
         android_ripple={{ color: "#ccc" }}
+        onPress={onPressCategoryHandler}
         style={({ pressed }) => [
           styles.categoryButton,
           { backgroundColor: color },

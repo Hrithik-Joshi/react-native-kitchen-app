@@ -5,5 +5,5 @@ export default function ProfileScreen() {
     <View>
       <Text>Welcome to Profile screen</Text>
     </View>
-  );
+  )
 }
