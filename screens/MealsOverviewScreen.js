@@ -9,8 +9,19 @@ export default function MealOverviewScreen({ route }) {
     return mealItem.categoryIds.indexOf(categoryId) >= 0;
   });
 
-  function renderMealItem(itemData) {
-    return <MealIteam title={itemData.item.title} />;
+  function renderMealItem({ item }) {
+    const mealItemDataProps = {
+      title: item.title,
+      imageUrl: item.imageUrl,
+      affordability: item.affordability,
+      complexity: item.complexity,
+      duration: item.duration,
+    };
+    return (
+      <MealIteam
+        {...mealItemDataProps}
+      />
+    );
   }
 
   return (
