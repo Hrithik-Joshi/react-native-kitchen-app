@@ -1,15 +1,25 @@
-import { View, Text, StyleSheet } from "react-native";
+import { View, FlatList, StyleSheet } from "react-native";
+import { MEALS } from "../data/dummy-data";
+import MealIteam from "../components/MealItem";
 
 export default function MealOverviewScreen({ route }) {
   const { categoryId, categoryTitle } = route.params;
 
+  const displayedMeals = MEALS.filter((mealItem) => {
+    return mealItem.categoryIds.indexOf(categoryId) >= 0;
+  });
+
+  function renderMealItem(itemData) {
+    return <MealIteam title={itemData.item.title} />;
+  }
+
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>{categoryTitle}</Text>
-
-      <Text style={styles.subtitle}>
-        Category ID: {categoryId}
-      </Text>
+      <FlatList
+        data={displayedMeals}
+        keyExtractor={(item) => item.id}
+        renderItem={renderMealItem}
+      ></FlatList>
     </View>
   );
 }
