@@ -1,6 +1,6 @@
 import { View, FlatList, StyleSheet } from "react-native";
 import { MEALS } from "../data/dummy-data";
-import MealIteam from "../components/MealItem";
+import MealItem from "../components/MealItem";
 
 export default function MealOverviewScreen({ route }) {
   const { categoryId, categoryTitle } = route.params;
@@ -18,7 +18,7 @@ export default function MealOverviewScreen({ route }) {
       duration: item.duration,
     };
     return (
-      <MealIteam
+      <MealItem
         {...mealItemDataProps}
       />
     );
@@ -38,7 +38,6 @@ export default function MealOverviewScreen({ route }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "white",
     padding: 20,
   },
 
