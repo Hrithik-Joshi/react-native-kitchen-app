@@ -6,10 +6,11 @@ export default function MealItem({
   affordability,
   complexity,
   duration,
+  onPressMealHandler
 }) {
   return (
     <View style={styles.mealItem}>
-      <Pressable>
+      <Pressable onPress={onPressMealHandler}>
         <Image source={{ uri: imageUrl }} style={styles.image} />
 
         <View style={styles.detailsContainer}>
