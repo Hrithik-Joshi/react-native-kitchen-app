@@ -1,9 +1,10 @@
 import { StyleSheet, Text, View, Image, Pressable } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native";
 
 export default function Header() {
-  
+  const navigation = useNavigation();
   return (
     <LinearGradient
       style={styles.headerViewContainer}
@@ -27,7 +28,7 @@ export default function Header() {
         </View>
 
         <Pressable
-          onPress={() => console.log("Profile clicked")}
+          onPress={() => navigation.navigate("Profile")}
           style={styles.profileButton}
         >
           <Ionicons name="person-circle-outline" size={32} color="white" />

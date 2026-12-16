@@ -3,21 +3,14 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import CategoriesScreen from "../screens/CategoriesScreen";
 import MealsOverviewScreen from "../screens/MealsOverviewScreen";
 import MealsDetailScreen from "../screens/MealsDetailScreen";
+import { stackScreenOptions } from "./stackScreenOptions";
 
 const Stack = createNativeStackNavigator();
 
 export default function CategoriesStackNavigator() {
   return (
     <Stack.Navigator
-      screenOptions={{
-        headerStyle: {
-          backgroundColor: "#351401",
-        },
-        headerTintColor: "white",
-        headerTitleStyle: {
-          fontWeight: "bold",
-        },
-      }}
+      screenOptions={stackScreenOptions}
     >
       <Stack.Screen
         name="Categories"

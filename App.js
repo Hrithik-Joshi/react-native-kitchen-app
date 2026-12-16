@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import BottomTabNavigator from "./navigation/BottomTabNavigator";
 import {SafeAreaProvider } from "react-native-safe-area-context";
+import FavouriteContextProvider from "./store/context/favourite-meal-context";
 
 export default function App() {
   const [textListItem, setTextListItem] = useState([]);
@@ -25,6 +26,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
+      <FavouriteContextProvider>
       <NavigationContainer>
         <BottomTabNavigator
           textListItem={textListItem}
@@ -32,6 +34,7 @@ export default function App() {
           onDeleteItem={onDeleteItemHandler}
         />
       </NavigationContainer>
+      </FavouriteContextProvider>
     </SafeAreaProvider>
   );
 }

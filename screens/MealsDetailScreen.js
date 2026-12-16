@@ -1,4 +1,3 @@
-
 import {
   View,
   Text,
@@ -7,12 +6,17 @@ import {
   StyleSheet,
 } from "react-native";
 import { MEALS } from "../data/dummy-data";
+import FavouriteButton from "../components/FavouriteButton";
+import useFavourites from "../hooks/useFavourites";
 
 export default function MealsDetailScreen({ route }) {
   const { mealId } = route.params;
+  const { isFavourite, toggleFavourite } = useFavourites();
 
   // Find the selected meal using its ID
   const selectedMeal = MEALS.find((meal) => meal.id === mealId);
+
+  const isMealFavourite = isFavourite(mealId);
 
   if (!selectedMeal) {
     return (
@@ -30,111 +34,110 @@ export default function MealsDetailScreen({ route }) {
   ];
 
   return (
-    <ScrollView
-      style={styles.screen}
-      showsVerticalScrollIndicator={false}
-    >
-      {/* Meal Image */}
-      <Image
-        source={{ uri: selectedMeal.imageUrl }}
-        style={styles.image}
-      />
+    <View style={styles.mainContainer}>
+      <ScrollView style={styles.screen} showsVerticalScrollIndicator={false}>
+        {/* Meal Image with Floating Favourite Button */}
 
-      <View style={styles.contentContainer}>
-        {/* Meal Title */}
-        <Text style={styles.title}>{selectedMeal.title}</Text>
+        <Image source={{ uri: selectedMeal.imageUrl }} style={styles.image} />
 
-        {/* Meal Information */}
-        <View style={styles.infoContainer}>
-          <View style={styles.infoChip}>
-            <Text style={styles.infoIcon}>⏱</Text>
-            <Text style={styles.infoText}>
-              {selectedMeal.duration} min
-            </Text>
+        <View style={styles.contentContainer}>
+          {/* Meal Title */}
+          <Text style={styles.title}>{selectedMeal.title}</Text>
+
+          {/* Meal Information */}
+          <View style={styles.infoContainer}>
+            <View style={styles.infoChip}>
+              <Text style={styles.infoIcon}>⏱</Text>
+              <Text style={styles.infoText}>{selectedMeal.duration} min</Text>
+            </View>
+
+            <View style={styles.infoChip}>
+              <Text style={styles.infoIcon}>💰</Text>
+              <Text style={styles.infoText}>{selectedMeal.affordability}</Text>
+            </View>
+
+            <View style={styles.infoChip}>
+              <Text style={styles.infoIcon}>👨‍🍳</Text>
+              <Text style={styles.infoText}>{selectedMeal.complexity}</Text>
+            </View>
           </View>
 
-          <View style={styles.infoChip}>
-            <Text style={styles.infoIcon}>💰</Text>
-            <Text style={styles.infoText}>
-              {selectedMeal.affordability}
-            </Text>
-          </View>
+          {/* Dietary Information */}
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Dietary Information</Text>
 
-          <View style={styles.infoChip}>
-            <Text style={styles.infoIcon}>👨‍🍳</Text>
-            <Text style={styles.infoText}>
-              {selectedMeal.complexity}
-            </Text>
-          </View>
-        </View>
-
-        {/* Dietary Information */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Dietary Information</Text>
-
-          <View style={styles.dietaryContainer}>
-            {dietaryOptions.map((option) => (
-              <View
-                key={option.label}
-                style={[
-                  styles.dietaryChip,
-                  !option.enabled && styles.disabledDietaryChip,
-                ]}
-              >
-                <Text
+            <View style={styles.dietaryContainer}>
+              {dietaryOptions.map((option) => (
+                <View
+                  key={option.label}
                   style={[
-                    styles.dietaryText,
-                    !option.enabled && styles.disabledDietaryText,
+                    styles.dietaryChip,
+                    !option.enabled && styles.disabledDietaryChip,
                   ]}
                 >
-                  {option.enabled ? "✓ " : "— "}
-                  {option.label}
-                </Text>
+                  <Text
+                    style={[
+                      styles.dietaryText,
+                      !option.enabled && styles.disabledDietaryText,
+                    ]}
+                  >
+                    {option.enabled ? "✓ " : "— "}
+                    {option.label}
+                  </Text>
+                </View>
+              ))}
+            </View>
+          </View>
+
+          {/* Ingredients */}
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Ingredients</Text>
+            <Text style={styles.sectionSubtitle}>
+              Everything you need to prepare this meal
+            </Text>
+
+            {selectedMeal.ingredients.map((ingredient, index) => (
+              <View key={index} style={styles.ingredientItem}>
+                <View style={styles.bullet} />
+                <Text style={styles.ingredientText}>{ingredient}</Text>
+              </View>
+            ))}
+          </View>
+
+          {/* Cooking Steps */}
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Preparation</Text>
+            <Text style={styles.sectionSubtitle}>
+              Follow these steps to make your meal
+            </Text>
+
+            {selectedMeal.steps.map((step, index) => (
+              <View key={index} style={styles.stepItem}>
+                <View style={styles.stepNumber}>
+                  <Text style={styles.stepNumberText}>{index + 1}</Text>
+                </View>
+
+                <Text style={styles.stepText}>{step}</Text>
               </View>
             ))}
           </View>
         </View>
-
-        {/* Ingredients */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Ingredients</Text>
-          <Text style={styles.sectionSubtitle}>
-            Everything you need to prepare this meal
-          </Text>
-
-          {selectedMeal.ingredients.map((ingredient, index) => (
-            <View key={index} style={styles.ingredientItem}>
-              <View style={styles.bullet} />
-              <Text style={styles.ingredientText}>{ingredient}</Text>
-            </View>
-          ))}
-        </View>
-
-        {/* Cooking Steps */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Preparation</Text>
-          <Text style={styles.sectionSubtitle}>
-            Follow these steps to make your meal
-          </Text>
-
-          {selectedMeal.steps.map((step, index) => (
-            <View key={index} style={styles.stepItem}>
-              <View style={styles.stepNumber}>
-                <Text style={styles.stepNumberText}>
-                  {index + 1}
-                </Text>
-              </View>
-
-              <Text style={styles.stepText}>{step}</Text>
-            </View>
-          ))}
-        </View>
-      </View>
-    </ScrollView>
+      </ScrollView>
+      {/* Floating Favourite Button */}
+      <FavouriteButton
+        floating
+        isFavourite={isMealFavourite}
+        onPress={() => toggleFavourite(mealId)}
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  mainContainer: {
+    flex: 1,
+    backgroundColor: "#FAFAF9",
+  },
   screen: {
     flex: 1,
     backgroundColor: "#FAFAF9",

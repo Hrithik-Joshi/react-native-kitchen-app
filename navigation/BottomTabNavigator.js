@@ -3,7 +3,7 @@ import { Ionicons } from "@expo/vector-icons";
 
 import HomeScreen from "../screens/HomeScreen";
 import RecipesScreen from "../screens/RecipesScreen";
-import ProfileScreen from "../screens/ProfileScreen";
+import ProfileStackNavigator from "./ProfileStackNavigator";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import CategoriesStackNavigator from "../navigation/CategoryStackNavigator";
 
@@ -67,7 +67,7 @@ export default function BottomTabNavigator({
 
       <Tab.Screen name="Recipes" component={RecipesScreen} />
 
-      <Tab.Screen name="Profile" component={ProfileScreen} />
+      <Tab.Screen name="Profile" component={ProfileStackNavigator} />
     </Tab.Navigator>
   );
 }
